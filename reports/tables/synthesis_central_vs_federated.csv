@@ -1,0 +1,6 @@
+critère,centralisé,fédéré (meilleur)
+AUC moyenne par banque (taux de défaut hétérogènes),0.780208395534806,0.7769637751876789
+AUC du pire participant,0.776084788541189,0.7684179119820078
+Mo échangés,0.0,2.85768
+Données brutes centralisées,oui,non
+AUC avec DP ε = 2 (MLP),,0.7506979163343978
