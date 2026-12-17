@@ -75,6 +75,7 @@ Les deux valeurs sont publiées ; seule l'AUC par banque sert aux conclusions.
    - **Classes très déséquilibrées** (α ≤ 0,3) : FedAvg et FedProx sont plus robustes que FedBN. Sur ces banques presque sans défauts, l'AUC du pire participant devient instable (0,27 à 0,74).
 4. **Plus de participants n'est pas toujours mieux.** Avec 20 banques très hétérogènes, la banque la moins bien servie tombe à 0,35 d'AUC. Il faut alors suivre l'**équité entre participants**, et pas seulement la moyenne. La participation partielle (20 à 70 % des banques par cycle) coûte peu : moins d'un point d'AUC, pour une communication divisée par 1,6 à 5.
 5. **Le coût de la confidentialité différentielle est faible** : 1,6 point d'AUC pour ε = 2 (0,751 contre 0,767), et 2,4 points pour ε = 0,5.
+   - Cet écart vient presque entièrement du **passage à l'entraînement DP-SGD**, pas du niveau de bruit : il apparaît dès ε = 10 (0,751) et ne bouge presque plus jusqu'à ε = 1 (0,749). La référence sans DP garde le BatchNorm, le momentum et un pas de 0,01, alors que les variantes DP utilisent l'écrêtage, l'échantillonnage de Poisson, un MLP sans BatchNorm et un pas de 0,05. Les 1,6 point mesurent donc le coût du pipeline DP complet ; le bruit seul coûte moins de 0,1 point entre ε = 10 et ε = 2.
    - L'attaque d'inférence d'appartenance reste proche du hasard même sans DP (AUC 0,51) : ce MLP régularisé mémorise peu.
    - La DP apporte donc surtout une **garantie formelle et vérifiable**, attendue par un régulateur, plutôt qu'une baisse mesurable du risque sur ce jeu.
 6. **L'agrégation sécurisée est quasi gratuite** :
@@ -82,7 +83,7 @@ Les deux valeurs sont publiées ; seule l'AUC par banque sert aux conclusions.
    - erreur d'agrégation maximale de 2·10⁻⁵, due à la quantification ;
    - corrélation de 0,01 entre ce que voit le serveur et la vraie mise à jour d'une banque ;
    - environ 14 % de temps de calcul en plus.
-7. **Réplication sur Bank Marketing** : les mêmes conclusions tiennent. Le fédéré se situe à 0,3 à 0,8 point du centralisé, et l'AUC poolée est trompeuse dans le scénario labels (0,82 à 0,84 contre 0,79).
+7. **Réplication sur Bank Marketing** : le fédéré se situe à 0,3 à 0,8 point du centralisé, et l'AUC poolée est trompeuse dans le scénario labels (0,82 à 0,84 contre 0,79). En revanche, avec 3 banques de taille suffisante, les **modèles locaux font déjà aussi bien** que le fédéré (IID : 0,783 contre 0,779 pour FedProx ; variables : 0,789 contre 0,784). Le gain de la fédération dépend donc de la taille des participants : il apparaît surtout quand une banque a peu de données (point 2).
 
 ## Structure
 ```
